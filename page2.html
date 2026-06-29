@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday 🎂</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+.card{
+
+width:90%;
+max-width:700px;
+
+padding:40px;
+
+text-align:center;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(20px);
+
+border-radius:30px;
+
+color:white;
+
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+
+}
+
+.card h1{
+
+font-size:65px;
+
+font-family:'Great Vibes',cursive;
+
+margin-bottom:25px;
+
+animation:glow 2s infinite alternate;
+
+}
+
+.card p{
+
+font-size:22px;
+
+margin-bottom:35px;
+
+}
+
+.gift{
+
+font-size:120px;
+
+cursor:pointer;
+
+transition:.5s;
+
+display:inline-block;
+
+}
+
+.gift:hover{
+
+transform:scale(1.2) rotate(10deg);
+
+}
+
+.next{
+
+margin-top:40px;
+
+}
+
+.hidden{
+
+display:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Happy Birthday 🎂</h1>
+
+<p>
+Click the Gift Box for your Surprise 🎁
+</p>
+
+<div class="gift" id="gift">
+🎁
+</div>
+
+<div id="message" class="hidden">
+
+<h2 style="margin-top:30px;font-size:35px;">
+🎉 Wishing You Happiness, Success & Endless Smiles ❤️
+</h2>
+
+<button class="next" onclick="nextPage()">
+Next Surprise ✨
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const gift=document.getElementById("gift");
+
+const message=document.getElementById("message");
+
+gift.onclick=()=>{
+
+gift.innerHTML="🎂";
+
+gift.style.transform="scale(1.4)";
+
+message.classList.remove("hidden");
+
+confetti({
+
+particleCount:250,
+
+spread:180,
+
+origin:{y:.6}
+
+});
+
+}
+
+function nextPage(){
+
+document.body.style.opacity="0";
+
+setTimeout(()=>{
+
+window.location="page3.html";
+
+},800);
+
+}
+
+</script>
+
+</body>
+</html>
